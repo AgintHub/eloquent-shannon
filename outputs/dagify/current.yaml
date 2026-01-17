@@ -1,115 +1,372 @@
 dag_type: plain_text
-description: Ensure that a non-coding individual without prior experience can become
-  a mechanical engineer
-name: become_a_mechanical_engineer_without_coding
+description: A step-by-step workflow to construct a single-family residential house
+  on an empty plot in Bethel, Maine, including land preparation, foundation, structural
+  work, utilities, and finishing elements.
+name: build_house_bethel_maine
 nodes:
-  apply_to_engineering_colleges_and_programs:
+  arrangehomeinsurance:
     agent: false
-    description: Apply to engineering colleges and programs to pursue a mechanical
-      engineering degree
-    name: apply_to_engineering_colleges_and_programs
+    description: Obtain property and liability coverage
+    name: arrangehomeinsurance
     nodes_depended_on:
-    - research_and_create_a_personalized_list_of_engineering_colleges_and_programs
-    nodes_dependent_on: []
-    prompt: Based on the personalized list of engineering colleges and programs, apply
-      to the selected options, including submitting the required materials, test scores,
-      and essays.
-  attend_college_and_pursue_a_mechanical_engineering_degree:
+    - conductfinalinspection
+    nodes_dependent_on:
+    - cleanworksite
+    prompt: Generate home insurance quote request for completed residence, specifying
+      square footage, construction type, and installed safety systems.
+  cleanworksite:
     agent: false
-    description: Pursue a mechanical engineering degree and gain practical knowledge
-      and skills
-    name: attend_college_and_pursue_a_mechanical_engineering_degree
+    description: Remove construction debris and materials
+    name: cleanworksite
     nodes_depended_on:
-    - apply_to_engineering_colleges_and_programs
-    nodes_dependent_on: []
-    prompt: Upon acceptance, attend college and pursue a mechanical engineering degree,
-      following the curriculum and program requirements, and taking advantage of resources
-      such as internships, research projects, and clubs.
-  build_a_strong_professional_network_in_the_mechanical_engineering_field:
+    - conductfinalinspection
+    nodes_dependent_on:
+    - transferownership
+    prompt: Create debris removal plan, including recycling of wood, metal, and concrete
+      waste, and composting of organic materials from site cleanup.
+  clearvegetation:
     agent: false
-    description: Build a strong professional network in the mechanical engineering
-      field to stay updated on industry trends and best practices
-    name: build_a_strong_professional_network_in_the_mechanical_engineering_field
+    description: Remove trees, shrubs, and debris from construction area
+    name: clearvegetation
     nodes_depended_on:
-    - participate_in_extracurricular_activities_related_to_mechanical_engineering
-    nodes_dependent_on: []
-    prompt: Establish relationships with professionals in the mechanical engineering
-      field, attending industry events, job fairs, and networking sessions, and engaging
-      with colleagues and mentors for guidance and advice.
-  gaining_hands-on_experience_through_internships_or_co-op_programs:
+    - securebuildingpermit
+    nodes_dependent_on:
+    - excavatesite
+    prompt: Outline a vegetation-clearing plan for residential construction, specifying
+      plants to be removed and methods for root extraction. Include waste disposal
+      logistics.
+  conductfinalinspection:
     agent: false
-    description: Gain hands-on experience through internships or co-op programs to
-      develop practical skills and build a professional network
-    name: gaining_hands-on_experience_through_internships_or_co-op_programs
+    description: Verify code compliance and functional performance
+    name: conductfinalinspection
     nodes_depended_on:
-    - attend_college_and_pursue_a_mechanical_engineering_degree
-    nodes_dependent_on: []
-    prompt: Gain valuable experience through internships or co-op programs, applying
-      theoretical knowledge to real-world problems, developing practical skills, and
-      building connections with industry professionals.
-  learn_fundamental_high_school_math_and_science_concepts:
+    - installappliances
+    - testplumbinglines
+    - testelectricalsystem
+    nodes_dependent_on:
+    - arrangehomeinsurance
+    prompt: Prepare checklist for final building inspection, including water pressure,
+      electrical grounding, fire extinguisher placement, and smoke alarm tests.
+  conductsitesurvey:
     agent: false
-    description: Learn fundamental high school math and science concepts that are
-      crucial for mechanical engineering
-    name: learn_fundamental_high_school_math_and_science_concepts
+    description: Survey the land to confirm boundaries, topography, and soil quality
+    name: conductsitesurvey
     nodes_depended_on: []
     nodes_dependent_on:
-    - understand_pre-algebra_through_calculus_in_high_school
-    prompt: Explain the essential math and science concepts for a high school student
-      to gain a solid foundation in becoming a mechanical engineer, covering algebra,
-      geometry, trigonometry, calculus, and Newton's laws.
-  participate_in_extracurricular_activities_related_to_mechanical_engineering:
+    - obtainzoningpermit
+    prompt: Generate a site survey report for residential construction, detailing
+      boundary markers, elevation changes, and soil type. Focus only on factual conditions
+      observed during the survey.
+  createfoundationformwork:
     agent: false
-    description: Gain hands-on experience and develop skills by participating in extracurricular
-      activities related to mechanical engineering
-    name: participate_in_extracurricular_activities_related_to_mechanical_engineering
+    description: Build molds for concrete footings and foundation walls
+    name: createfoundationformwork
     nodes_depended_on:
-    - attend_college_and_pursue_a_mechanical_engineering_degree
-    nodes_dependent_on: []
-    prompt: Engage in extracurricular activities related to mechanical engineering,
-      such as joining the mechanical engineering club, participating in hackathons
-      or design competitions, and collaborating with peers on projects and research.
-  prepare_for_the_sat_math_ii_and_physics_exams:
+    - excavatesite
+    - testsoilforfoundations
+    nodes_dependent_on:
+    - pourconcretefoundation
+    prompt: Design formwork templates for residential foundation, specifying dimensions
+      for footings and walls based on soil test results and local building codes.
+  cureconcretefoundation:
     agent: false
-    description: Prepare for the SAT Math II and Physics exams to gain a competitive
-      edge in college applications
-    name: prepare_for_the_sat_math_ii_and_physics_exams
+    description: Allow structural concrete to achieve full strength
+    name: cureconcretefoundation
     nodes_depended_on:
-    - understand_pre-algebra_through_calculus_in_high_school
-    nodes_dependent_on: []
-    prompt: Provide guidance on how to prepare for the SAT Math II and Physics exams,
-      including study materials, practice questions, and potential topics to review
-      in pre-algebra through calculus.
-  pursue_a_graduate_degree_or_postgraduate_certificate_in_mechanical_engineering:
+    - pourconcretefoundation
+    nodes_dependent_on:
+    - installframing
+    prompt: Specify curing schedule for residential foundation concrete, noting minimum
+      7-day hydration period for northern Maine's variable temperatures.
+  excavatesite:
     agent: false
-    description: Pursue a graduate degree or postgraduate certificate in mechanical
-      engineering to advance knowledge and skills
-    name: pursue_a_graduate_degree_or_postgraduate_certificate_in_mechanical_engineering
+    description: Dig foundation trenches and prepare grade
+    name: excavatesite
     nodes_depended_on:
-    - attend_college_and_pursue_a_mechanical_engineering_degree
-    nodes_dependent_on: []
-    prompt: Consider pursuing a graduate degree or postgraduate certificate in mechanical
-      engineering to specialize in a particular area, gain advanced knowledge and
-      skills, and enhance career prospects.
-  research_and_create_a_personalized_list_of_engineering_colleges_and_programs:
+    - securebuildingpermit
+    nodes_dependent_on:
+    - createfoundationformwork
+    prompt: Generate excavation specifications for a residential foundation, including
+      depth requirements for Frost Protected Shallow Foundations typical to Maine's
+      climate.
+  installappliances:
     agent: false
-    description: Research and create a personalized list of engineering colleges and
-      programs
-    name: research_and_create_a_personalized_list_of_engineering_colleges_and_programs
+    description: Place and connect kitchen and laundry systems
+    name: installappliances
+    nodes_depended_on:
+    - installkitchencabinets
+    nodes_dependent_on:
+    - conductfinalinspection
+    prompt: Design appliance installation plan for ENERGY STAR-rated refrigerator,
+      stove, and dryer with 4.5 feet of circulation space behind units.
+  installelectricalconduits:
+    agent: false
+    description: Place electrical wiring and conduit pathways
+    name: installelectricalconduits
+    nodes_depended_on:
+    - installframing
+    nodes_dependent_on:
+    - installlightfixtures
+    - testelectricalsystem
+    prompt: Create residential electrical rough-in plan showing wire paths, junction
+      box locations, and circuit breaker allocations per NEC codes for Maine.
+  installexteriorsiding:
+    agent: false
+    description: Apply cladding to exterior walls
+    name: installexteriorsiding
+    nodes_depended_on:
+    - installroofingmaterial
+    nodes_dependent_on:
+    - installwindowanddoortrim
+    prompt: Design lap siding installation plan with 4-inch spacing and 12-gauge metal
+      flashing around penetrations for Maine weather resistance.
+  installflooring:
+    agent: false
+    description: Add hardwood, tile, or carpet to completed rooms
+    name: installflooring
+    nodes_depended_on:
+    - installinteriordrywall
+    nodes_dependent_on:
+    - installinteriorbaseboards
+    - installkitchencabinets
+    prompt: Design floating hardwood floor installation plan with 1-inch expansion
+      gap around room perimeters and 41% indoor humidity maintenance during layup.
+  installfootingdrains:
+    agent: false
+    description: Place drainage system below foundation
+    name: installfootingdrains
+    nodes_depended_on:
+    - pourconcretefoundation
+    nodes_dependent_on:
+    - cureconcretefoundation
+    prompt: Design gravity-drained weeping tile system around foundation perimeters.
+      Include filter fabric and 4-inch diameter piping installation instructions.
+  installframing:
+    agent: false
+    description: Erect structural skeleton with load-bearing walls
+    name: installframing
+    nodes_depended_on:
+    - cureconcretefoundation
+    nodes_dependent_on:
+    - installrooftrusses
+    - installplumbinglines
+    - installelectricalconduits
+    prompt: Outline wood framing specifications for residential walls, floors, and
+      ceilings, including 2x6 stud spacing per Maine's wind load requirements.
+  installinteriorbaseboards:
+    agent: false
+    description: Mount trim along flooring/wall intersections
+    name: installinteriorbaseboards
+    nodes_depended_on:
+    - installflooring
+    nodes_dependent_on: []
+    prompt: Design 4-inch wide baseboard installation plan with 45-degree miter joints,
+      secured with 2.5-inch screws at 24-inch intervals.
+  installinteriordrywall:
+    agent: false
+    description: Apply gypsum boards to framing cavities
+    name: installinteriordrywall
+    nodes_depended_on:
+    - installwindowsanddoors
+    nodes_dependent_on:
+    - tapeandmuddrywalljoints
+    - installflooring
+    prompt: Design drywall layout for 5/8-inch fire-rated gypsum on load-bearing walls
+      and 1/2-inch on ceiling, specifying 16-inch stud spacing joints.
+  installinteriorplumbingfittings:
+    agent: false
+    description: Mount sinks, toilets, and water heaters to plumbing lines
+    name: installinteriorplumbingfittings
+    nodes_depended_on:
+    - installplumbinglines
+    nodes_dependent_on:
+    - testplumbinglines
+    prompt: Design bathroom and kitchen fixturing layout with required clearances
+      from walls and outlets, integrating water heater location into system pressure
+      balance.
+  installkitchencabinets:
+    agent: false
+    description: Mount cabinetry and countertops
+    name: installkitchencabinets
+    nodes_depended_on:
+    - installflooring
+    - paintinteriorsurfaces
+    nodes_dependent_on:
+    - installappliances
+    prompt: Create kitchen cabinetry layout plan with 34-inch clearance between countertops,
+      and 5-inch depth for upper cabinets for Maine's cabinetry standards.
+  installlightfixtures:
+    agent: false
+    description: Mount ceiling and wall-mounted lighting
+    name: installlightfixtures
+    nodes_depended_on:
+    - installelectricalconduits
+    nodes_dependent_on:
+    - testelectricalsystem
+    prompt: Design residential lighting plan showing fixture locations, receptacle
+      spacing, and circuit allocations for 15-amp vs 20-amp circuits.
+  installplumbinglines:
+    agent: false
+    description: Run water supply and drain-waste-vent piping
+    name: installplumbinglines
+    nodes_depended_on:
+    - installframing
+    nodes_dependent_on:
+    - installinteriorplumbingfittings
+    - testplumbinglines
+    prompt: Design PEX tubing layout for residential plumbing, including hot/cold
+      lines, vent stack placement, and main shut-off valve location above insulation
+      limits.
+  installroofingmaterial:
+    agent: false
+    description: Add asphalt shingles, underlayment, and flashing
+    name: installroofingmaterial
+    nodes_depended_on:
+    - installroofsheathing
+    nodes_dependent_on:
+    - installexteriorsiding
+    prompt: Specify 3-tab shingle roof installation with ice-and-water shield in eaves,
+      and 600 square feet coverage per bundle for Bethel's snow conditions.
+  installroofsheathing:
+    agent: false
+    description: Affix waterproof board to roof truss system
+    name: installroofsheathing
+    nodes_depended_on:
+    - installrooftrusses
+    nodes_dependent_on:
+    - installroofingmaterial
+    prompt: Specify 7/16-inch T&G OSB sheathing installation for roof structure, including
+      dry-in membrane application compatible with Maine's moisture risks.
+  installrooftrusses:
+    agent: false
+    description: Mount prefabricated roof support structure
+    name: installrooftrusses
+    nodes_depended_on:
+    - installframing
+    nodes_dependent_on:
+    - installroofsheathing
+    prompt: Create installation plan for 24-inch-on-center roof trusses, specifying
+      birdsmouth cuts, heel heights, and temporary bracing requirements for Bethel's
+      snow load.
+  installwindowanddoortrim:
+    agent: false
+    description: Frame openings for windows and doors
+    name: installwindowanddoortrim
+    nodes_depended_on:
+    - installexteriorsiding
+    nodes_dependent_on:
+    - installwindowsanddoors
+    prompt: Create trim installation template for 3/4-inch mitered returns around
+      window/door openings with nailing flanges for air sealing.
+  installwindowsanddoors:
+    agent: false
+    description: Mount prehung doors and factory windows
+    name: installwindowsanddoors
+    nodes_depended_on:
+    - installwindowanddoortrim
+    nodes_dependent_on:
+    - installinteriordrywall
+    prompt: Specify installation of Energy Star-rated windows and doors with 1/4-inch
+      shims at 12-inch intervals and foaming sealant application.
+  obtainzoningpermit:
+    agent: false
+    description: Secure municipal approval for residential construction
+    name: obtainzoningpermit
     nodes_depended_on: []
     nodes_dependent_on:
-    - prepare_for_the_sat_math_ii_and_physics_exams
-    prompt: Research different engineering colleges and programs, such as mechanical
-      engineering, and create a personalized list of potential options based on factors
-      such as academic reputation, cost, location, and curriculum.
-  understand_pre-algebra_through_calculus_in_high_school:
+    - preparesitedesign
+    prompt: Formulate a zoning permit application for a single-family home in Bethel,
+      Maine. Include lot size, setbacks, and proposed structure dimensions as required
+      by local codes.
+  paintinteriorsurfaces:
     agent: false
-    description: Develop a clear understanding of pre-algebra through calculus in
-      high school
-    name: understand_pre-algebra_through_calculus_in_high_school
-    nodes_depended_on: []
+    description: Apply finish coat to walls and ceilings
+    name: paintinteriorsurfaces
+    nodes_depended_on:
+    - tapeandmuddrywalljoints
     nodes_dependent_on:
-    - learn_fundamental_high_school_math_and_science_concepts
-    prompt: Break down each high school math and science subject from pre-algebra
-      through calculus, providing a clear explanation of each concept and its significance
-      in mechanical engineering.
+    - installkitchencabinets
+    prompt: Specify residential painting plan with 2 coats of low-VOC paint on primed
+      drywall, using 3/8-inch nap rollers for textured surfaces.
+  pourconcretefoundation:
+    agent: false
+    description: Install structural concrete base with reinforcing steel
+    name: pourconcretefoundation
+    nodes_depended_on:
+    - createfoundationformwork
+    nodes_dependent_on:
+    - installfootingdrains
+    - cureconcretefoundation
+    prompt: Prepare foundation pouring specifications using ready-mix concrete, including
+      reinforcement bar placement for frost-resistant foundations in northern climates.
+  preparesitedesign:
+    agent: false
+    description: Create architectural plans and engineering specifications
+    name: preparesitedesign
+    nodes_depended_on:
+    - conductsitesurvey
+    - obtainzoningpermit
+    nodes_dependent_on:
+    - securebuildingpermit
+    prompt: Develop preliminary residential house designs (floor plan, elevation,
+      foundation type) adhering to Bethel zoning requirements and site survey constraints.
+  securebuildingpermit:
+    agent: false
+    description: Obtain construction authorization from local authorities
+    name: securebuildingpermit
+    nodes_depended_on:
+    - preparesitedesign
+    nodes_dependent_on:
+    - clearvegetation
+    - excavatesite
+    - testsoilforfoundations
+    prompt: Submit a building permit application with detailed blueprints, site plan,
+      and engineering calculations. Ensure compliance with Maine building codes and
+      environmental regulations.
+  tapeandmuddrywalljoints:
+    agent: false
+    description: Finish drywall surfaces to flat plane
+    name: tapeandmuddrywalljoints
+    nodes_depended_on:
+    - installinteriordrywall
+    nodes_dependent_on:
+    - paintinteriorsurfaces
+    prompt: Create 3-coat drywall finishing plan using paper tape, joint compound,
+      and sanding sequences for wall/ceiling flatness to within 1/8 inch tolerance.
+  testelectricalsystem:
+    agent: false
+    description: Confirm power distribution functionality
+    name: testelectricalsystem
+    nodes_depended_on:
+    - installlightfixtures
+    nodes_dependent_on: []
+    prompt: Create electrical testing plan including ground fault detection, circuit
+      breaker load testing, and receptacle polarity verification.
+  testplumbinglines:
+    agent: false
+    description: Verify leak-free operation of water and drains
+    name: testplumbinglines
+    nodes_depended_on:
+    - installinteriorplumbingfittings
+    nodes_dependent_on: []
+    prompt: Develop pressure test protocol for residential plumbing with 80 psi holding
+      time and drain slope verification using level tests.
+  testsoilforfoundations:
+    agent: false
+    description: Verify bearing capacity and drainage compatibility
+    name: testsoilforfoundations
+    nodes_depended_on:
+    - clearvegetation
+    nodes_dependent_on:
+    - createfoundationformwork
+    prompt: Produce a soil load-bearing capacity report for residential construction.
+      Include moisture migration risk assessment specific to Bethel's geology.
+  transferownership:
+    agent: false
+    description: Finalize legal title to the new residence
+    name: transferownership
+    nodes_depended_on:
+    - cleanworksite
+    nodes_dependent_on: []
+    prompt: Document final ownership transfer of Residential Property, Bethel, Maine,
+      including recording of survey, permits, and occupancy certificate in deed package.

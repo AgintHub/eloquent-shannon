@@ -1,0 +1,372 @@
+dag_type: plain_text
+description: A step-by-step workflow to construct a single-family residential house
+  on an empty plot in Bethel, Maine, including land preparation, foundation, structural
+  work, utilities, and finishing elements.
+name: build_house_bethel_maine
+nodes:
+  arrangehomeinsurance:
+    agent: false
+    description: Obtain property and liability coverage
+    name: arrangehomeinsurance
+    nodes_depended_on:
+    - conductfinalinspection
+    nodes_dependent_on:
+    - cleanworksite
+    prompt: Generate home insurance quote request for completed residence, specifying
+      square footage, construction type, and installed safety systems.
+  cleanworksite:
+    agent: false
+    description: Remove construction debris and materials
+    name: cleanworksite
+    nodes_depended_on:
+    - conductfinalinspection
+    nodes_dependent_on:
+    - transferownership
+    prompt: Create debris removal plan, including recycling of wood, metal, and concrete
+      waste, and composting of organic materials from site cleanup.
+  clearvegetation:
+    agent: false
+    description: Remove trees, shrubs, and debris from construction area
+    name: clearvegetation
+    nodes_depended_on:
+    - securebuildingpermit
+    nodes_dependent_on:
+    - excavatesite
+    prompt: Outline a vegetation-clearing plan for residential construction, specifying
+      plants to be removed and methods for root extraction. Include waste disposal
+      logistics.
+  conductfinalinspection:
+    agent: false
+    description: Verify code compliance and functional performance
+    name: conductfinalinspection
+    nodes_depended_on:
+    - installappliances
+    - testplumbinglines
+    - testelectricalsystem
+    nodes_dependent_on:
+    - arrangehomeinsurance
+    prompt: Prepare checklist for final building inspection, including water pressure,
+      electrical grounding, fire extinguisher placement, and smoke alarm tests.
+  conductsitesurvey:
+    agent: false
+    description: Survey the land to confirm boundaries, topography, and soil quality
+    name: conductsitesurvey
+    nodes_depended_on: []
+    nodes_dependent_on:
+    - obtainzoningpermit
+    prompt: Generate a site survey report for residential construction, detailing
+      boundary markers, elevation changes, and soil type. Focus only on factual conditions
+      observed during the survey.
+  createfoundationformwork:
+    agent: false
+    description: Build molds for concrete footings and foundation walls
+    name: createfoundationformwork
+    nodes_depended_on:
+    - excavatesite
+    - testsoilforfoundations
+    nodes_dependent_on:
+    - pourconcretefoundation
+    prompt: Design formwork templates for residential foundation, specifying dimensions
+      for footings and walls based on soil test results and local building codes.
+  cureconcretefoundation:
+    agent: false
+    description: Allow structural concrete to achieve full strength
+    name: cureconcretefoundation
+    nodes_depended_on:
+    - pourconcretefoundation
+    nodes_dependent_on:
+    - installframing
+    prompt: Specify curing schedule for residential foundation concrete, noting minimum
+      7-day hydration period for northern Maine's variable temperatures.
+  excavatesite:
+    agent: false
+    description: Dig foundation trenches and prepare grade
+    name: excavatesite
+    nodes_depended_on:
+    - securebuildingpermit
+    nodes_dependent_on:
+    - createfoundationformwork
+    prompt: Generate excavation specifications for a residential foundation, including
+      depth requirements for Frost Protected Shallow Foundations typical to Maine's
+      climate.
+  installappliances:
+    agent: false
+    description: Place and connect kitchen and laundry systems
+    name: installappliances
+    nodes_depended_on:
+    - installkitchencabinets
+    nodes_dependent_on:
+    - conductfinalinspection
+    prompt: Design appliance installation plan for ENERGY STAR-rated refrigerator,
+      stove, and dryer with 4.5 feet of circulation space behind units.
+  installelectricalconduits:
+    agent: false
+    description: Place electrical wiring and conduit pathways
+    name: installelectricalconduits
+    nodes_depended_on:
+    - installframing
+    nodes_dependent_on:
+    - installlightfixtures
+    - testelectricalsystem
+    prompt: Create residential electrical rough-in plan showing wire paths, junction
+      box locations, and circuit breaker allocations per NEC codes for Maine.
+  installexteriorsiding:
+    agent: false
+    description: Apply cladding to exterior walls
+    name: installexteriorsiding
+    nodes_depended_on:
+    - installroofingmaterial
+    nodes_dependent_on:
+    - installwindowanddoortrim
+    prompt: Design lap siding installation plan with 4-inch spacing and 12-gauge metal
+      flashing around penetrations for Maine weather resistance.
+  installflooring:
+    agent: false
+    description: Add hardwood, tile, or carpet to completed rooms
+    name: installflooring
+    nodes_depended_on:
+    - installinteriordrywall
+    nodes_dependent_on:
+    - installinteriorbaseboards
+    - installkitchencabinets
+    prompt: Design floating hardwood floor installation plan with 1-inch expansion
+      gap around room perimeters and 41% indoor humidity maintenance during layup.
+  installfootingdrains:
+    agent: false
+    description: Place drainage system below foundation
+    name: installfootingdrains
+    nodes_depended_on:
+    - pourconcretefoundation
+    nodes_dependent_on:
+    - cureconcretefoundation
+    prompt: Design gravity-drained weeping tile system around foundation perimeters.
+      Include filter fabric and 4-inch diameter piping installation instructions.
+  installframing:
+    agent: false
+    description: Erect structural skeleton with load-bearing walls
+    name: installframing
+    nodes_depended_on:
+    - cureconcretefoundation
+    nodes_dependent_on:
+    - installrooftrusses
+    - installplumbinglines
+    - installelectricalconduits
+    prompt: Outline wood framing specifications for residential walls, floors, and
+      ceilings, including 2x6 stud spacing per Maine's wind load requirements.
+  installinteriorbaseboards:
+    agent: false
+    description: Mount trim along flooring/wall intersections
+    name: installinteriorbaseboards
+    nodes_depended_on:
+    - installflooring
+    nodes_dependent_on: []
+    prompt: Design 4-inch wide baseboard installation plan with 45-degree miter joints,
+      secured with 2.5-inch screws at 24-inch intervals.
+  installinteriordrywall:
+    agent: false
+    description: Apply gypsum boards to framing cavities
+    name: installinteriordrywall
+    nodes_depended_on:
+    - installwindowsanddoors
+    nodes_dependent_on:
+    - tapeandmuddrywalljoints
+    - installflooring
+    prompt: Design drywall layout for 5/8-inch fire-rated gypsum on load-bearing walls
+      and 1/2-inch on ceiling, specifying 16-inch stud spacing joints.
+  installinteriorplumbingfittings:
+    agent: false
+    description: Mount sinks, toilets, and water heaters to plumbing lines
+    name: installinteriorplumbingfittings
+    nodes_depended_on:
+    - installplumbinglines
+    nodes_dependent_on:
+    - testplumbinglines
+    prompt: Design bathroom and kitchen fixturing layout with required clearances
+      from walls and outlets, integrating water heater location into system pressure
+      balance.
+  installkitchencabinets:
+    agent: false
+    description: Mount cabinetry and countertops
+    name: installkitchencabinets
+    nodes_depended_on:
+    - installflooring
+    - paintinteriorsurfaces
+    nodes_dependent_on:
+    - installappliances
+    prompt: Create kitchen cabinetry layout plan with 34-inch clearance between countertops,
+      and 5-inch depth for upper cabinets for Maine's cabinetry standards.
+  installlightfixtures:
+    agent: false
+    description: Mount ceiling and wall-mounted lighting
+    name: installlightfixtures
+    nodes_depended_on:
+    - installelectricalconduits
+    nodes_dependent_on:
+    - testelectricalsystem
+    prompt: Design residential lighting plan showing fixture locations, receptacle
+      spacing, and circuit allocations for 15-amp vs 20-amp circuits.
+  installplumbinglines:
+    agent: false
+    description: Run water supply and drain-waste-vent piping
+    name: installplumbinglines
+    nodes_depended_on:
+    - installframing
+    nodes_dependent_on:
+    - installinteriorplumbingfittings
+    - testplumbinglines
+    prompt: Design PEX tubing layout for residential plumbing, including hot/cold
+      lines, vent stack placement, and main shut-off valve location above insulation
+      limits.
+  installroofingmaterial:
+    agent: false
+    description: Add asphalt shingles, underlayment, and flashing
+    name: installroofingmaterial
+    nodes_depended_on:
+    - installroofsheathing
+    nodes_dependent_on:
+    - installexteriorsiding
+    prompt: Specify 3-tab shingle roof installation with ice-and-water shield in eaves,
+      and 600 square feet coverage per bundle for Bethel's snow conditions.
+  installroofsheathing:
+    agent: false
+    description: Affix waterproof board to roof truss system
+    name: installroofsheathing
+    nodes_depended_on:
+    - installrooftrusses
+    nodes_dependent_on:
+    - installroofingmaterial
+    prompt: Specify 7/16-inch T&G OSB sheathing installation for roof structure, including
+      dry-in membrane application compatible with Maine's moisture risks.
+  installrooftrusses:
+    agent: false
+    description: Mount prefabricated roof support structure
+    name: installrooftrusses
+    nodes_depended_on:
+    - installframing
+    nodes_dependent_on:
+    - installroofsheathing
+    prompt: Create installation plan for 24-inch-on-center roof trusses, specifying
+      birdsmouth cuts, heel heights, and temporary bracing requirements for Bethel's
+      snow load.
+  installwindowanddoortrim:
+    agent: false
+    description: Frame openings for windows and doors
+    name: installwindowanddoortrim
+    nodes_depended_on:
+    - installexteriorsiding
+    nodes_dependent_on:
+    - installwindowsanddoors
+    prompt: Create trim installation template for 3/4-inch mitered returns around
+      window/door openings with nailing flanges for air sealing.
+  installwindowsanddoors:
+    agent: false
+    description: Mount prehung doors and factory windows
+    name: installwindowsanddoors
+    nodes_depended_on:
+    - installwindowanddoortrim
+    nodes_dependent_on:
+    - installinteriordrywall
+    prompt: Specify installation of Energy Star-rated windows and doors with 1/4-inch
+      shims at 12-inch intervals and foaming sealant application.
+  obtainzoningpermit:
+    agent: false
+    description: Secure municipal approval for residential construction
+    name: obtainzoningpermit
+    nodes_depended_on: []
+    nodes_dependent_on:
+    - preparesitedesign
+    prompt: Formulate a zoning permit application for a single-family home in Bethel,
+      Maine. Include lot size, setbacks, and proposed structure dimensions as required
+      by local codes.
+  paintinteriorsurfaces:
+    agent: false
+    description: Apply finish coat to walls and ceilings
+    name: paintinteriorsurfaces
+    nodes_depended_on:
+    - tapeandmuddrywalljoints
+    nodes_dependent_on:
+    - installkitchencabinets
+    prompt: Specify residential painting plan with 2 coats of low-VOC paint on primed
+      drywall, using 3/8-inch nap rollers for textured surfaces.
+  pourconcretefoundation:
+    agent: false
+    description: Install structural concrete base with reinforcing steel
+    name: pourconcretefoundation
+    nodes_depended_on:
+    - createfoundationformwork
+    nodes_dependent_on:
+    - installfootingdrains
+    - cureconcretefoundation
+    prompt: Prepare foundation pouring specifications using ready-mix concrete, including
+      reinforcement bar placement for frost-resistant foundations in northern climates.
+  preparesitedesign:
+    agent: false
+    description: Create architectural plans and engineering specifications
+    name: preparesitedesign
+    nodes_depended_on:
+    - conductsitesurvey
+    - obtainzoningpermit
+    nodes_dependent_on:
+    - securebuildingpermit
+    prompt: Develop preliminary residential house designs (floor plan, elevation,
+      foundation type) adhering to Bethel zoning requirements and site survey constraints.
+  securebuildingpermit:
+    agent: false
+    description: Obtain construction authorization from local authorities
+    name: securebuildingpermit
+    nodes_depended_on:
+    - preparesitedesign
+    nodes_dependent_on:
+    - clearvegetation
+    - excavatesite
+    - testsoilforfoundations
+    prompt: Submit a building permit application with detailed blueprints, site plan,
+      and engineering calculations. Ensure compliance with Maine building codes and
+      environmental regulations.
+  tapeandmuddrywalljoints:
+    agent: false
+    description: Finish drywall surfaces to flat plane
+    name: tapeandmuddrywalljoints
+    nodes_depended_on:
+    - installinteriordrywall
+    nodes_dependent_on:
+    - paintinteriorsurfaces
+    prompt: Create 3-coat drywall finishing plan using paper tape, joint compound,
+      and sanding sequences for wall/ceiling flatness to within 1/8 inch tolerance.
+  testelectricalsystem:
+    agent: false
+    description: Confirm power distribution functionality
+    name: testelectricalsystem
+    nodes_depended_on:
+    - installlightfixtures
+    nodes_dependent_on: []
+    prompt: Create electrical testing plan including ground fault detection, circuit
+      breaker load testing, and receptacle polarity verification.
+  testplumbinglines:
+    agent: false
+    description: Verify leak-free operation of water and drains
+    name: testplumbinglines
+    nodes_depended_on:
+    - installinteriorplumbingfittings
+    nodes_dependent_on: []
+    prompt: Develop pressure test protocol for residential plumbing with 80 psi holding
+      time and drain slope verification using level tests.
+  testsoilforfoundations:
+    agent: false
+    description: Verify bearing capacity and drainage compatibility
+    name: testsoilforfoundations
+    nodes_depended_on:
+    - clearvegetation
+    nodes_dependent_on:
+    - createfoundationformwork
+    prompt: Produce a soil load-bearing capacity report for residential construction.
+      Include moisture migration risk assessment specific to Bethel's geology.
+  transferownership:
+    agent: false
+    description: Finalize legal title to the new residence
+    name: transferownership
+    nodes_depended_on:
+    - cleanworksite
+    nodes_dependent_on: []
+    prompt: Document final ownership transfer of Residential Property, Bethel, Maine,
+      including recording of survey, permits, and occupancy certificate in deed package.
