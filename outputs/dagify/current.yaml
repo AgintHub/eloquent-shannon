@@ -1,0 +1,115 @@
+dag_type: plain_text
+description: Ensure that a non-coding individual without prior experience can become
+  a mechanical engineer
+name: become_a_mechanical_engineer_without_coding
+nodes:
+  apply_to_engineering_colleges_and_programs:
+    agent: false
+    description: Apply to engineering colleges and programs to pursue a mechanical
+      engineering degree
+    name: apply_to_engineering_colleges_and_programs
+    nodes_depended_on:
+    - research_and_create_a_personalized_list_of_engineering_colleges_and_programs
+    nodes_dependent_on: []
+    prompt: Based on the personalized list of engineering colleges and programs, apply
+      to the selected options, including submitting the required materials, test scores,
+      and essays.
+  attend_college_and_pursue_a_mechanical_engineering_degree:
+    agent: false
+    description: Pursue a mechanical engineering degree and gain practical knowledge
+      and skills
+    name: attend_college_and_pursue_a_mechanical_engineering_degree
+    nodes_depended_on:
+    - apply_to_engineering_colleges_and_programs
+    nodes_dependent_on: []
+    prompt: Upon acceptance, attend college and pursue a mechanical engineering degree,
+      following the curriculum and program requirements, and taking advantage of resources
+      such as internships, research projects, and clubs.
+  build_a_strong_professional_network_in_the_mechanical_engineering_field:
+    agent: false
+    description: Build a strong professional network in the mechanical engineering
+      field to stay updated on industry trends and best practices
+    name: build_a_strong_professional_network_in_the_mechanical_engineering_field
+    nodes_depended_on:
+    - participate_in_extracurricular_activities_related_to_mechanical_engineering
+    nodes_dependent_on: []
+    prompt: Establish relationships with professionals in the mechanical engineering
+      field, attending industry events, job fairs, and networking sessions, and engaging
+      with colleagues and mentors for guidance and advice.
+  gaining_hands-on_experience_through_internships_or_co-op_programs:
+    agent: false
+    description: Gain hands-on experience through internships or co-op programs to
+      develop practical skills and build a professional network
+    name: gaining_hands-on_experience_through_internships_or_co-op_programs
+    nodes_depended_on:
+    - attend_college_and_pursue_a_mechanical_engineering_degree
+    nodes_dependent_on: []
+    prompt: Gain valuable experience through internships or co-op programs, applying
+      theoretical knowledge to real-world problems, developing practical skills, and
+      building connections with industry professionals.
+  learn_fundamental_high_school_math_and_science_concepts:
+    agent: false
+    description: Learn fundamental high school math and science concepts that are
+      crucial for mechanical engineering
+    name: learn_fundamental_high_school_math_and_science_concepts
+    nodes_depended_on: []
+    nodes_dependent_on:
+    - understand_pre-algebra_through_calculus_in_high_school
+    prompt: Explain the essential math and science concepts for a high school student
+      to gain a solid foundation in becoming a mechanical engineer, covering algebra,
+      geometry, trigonometry, calculus, and Newton's laws.
+  participate_in_extracurricular_activities_related_to_mechanical_engineering:
+    agent: false
+    description: Gain hands-on experience and develop skills by participating in extracurricular
+      activities related to mechanical engineering
+    name: participate_in_extracurricular_activities_related_to_mechanical_engineering
+    nodes_depended_on:
+    - attend_college_and_pursue_a_mechanical_engineering_degree
+    nodes_dependent_on: []
+    prompt: Engage in extracurricular activities related to mechanical engineering,
+      such as joining the mechanical engineering club, participating in hackathons
+      or design competitions, and collaborating with peers on projects and research.
+  prepare_for_the_sat_math_ii_and_physics_exams:
+    agent: false
+    description: Prepare for the SAT Math II and Physics exams to gain a competitive
+      edge in college applications
+    name: prepare_for_the_sat_math_ii_and_physics_exams
+    nodes_depended_on:
+    - understand_pre-algebra_through_calculus_in_high_school
+    nodes_dependent_on: []
+    prompt: Provide guidance on how to prepare for the SAT Math II and Physics exams,
+      including study materials, practice questions, and potential topics to review
+      in pre-algebra through calculus.
+  pursue_a_graduate_degree_or_postgraduate_certificate_in_mechanical_engineering:
+    agent: false
+    description: Pursue a graduate degree or postgraduate certificate in mechanical
+      engineering to advance knowledge and skills
+    name: pursue_a_graduate_degree_or_postgraduate_certificate_in_mechanical_engineering
+    nodes_depended_on:
+    - attend_college_and_pursue_a_mechanical_engineering_degree
+    nodes_dependent_on: []
+    prompt: Consider pursuing a graduate degree or postgraduate certificate in mechanical
+      engineering to specialize in a particular area, gain advanced knowledge and
+      skills, and enhance career prospects.
+  research_and_create_a_personalized_list_of_engineering_colleges_and_programs:
+    agent: false
+    description: Research and create a personalized list of engineering colleges and
+      programs
+    name: research_and_create_a_personalized_list_of_engineering_colleges_and_programs
+    nodes_depended_on: []
+    nodes_dependent_on:
+    - prepare_for_the_sat_math_ii_and_physics_exams
+    prompt: Research different engineering colleges and programs, such as mechanical
+      engineering, and create a personalized list of potential options based on factors
+      such as academic reputation, cost, location, and curriculum.
+  understand_pre-algebra_through_calculus_in_high_school:
+    agent: false
+    description: Develop a clear understanding of pre-algebra through calculus in
+      high school
+    name: understand_pre-algebra_through_calculus_in_high_school
+    nodes_depended_on: []
+    nodes_dependent_on:
+    - learn_fundamental_high_school_math_and_science_concepts
+    prompt: Break down each high school math and science subject from pre-algebra
+      through calculus, providing a clear explanation of each concept and its significance
+      in mechanical engineering.
